@@ -21,7 +21,7 @@
 **Story Title:** Convert HTTP to HTTPS for User Management and Product Management Services
 
 **Story Description:**
-As a Business Analyst, I want to ensure the security of our web services by converting the communication protocol from HTTP to HTTPS, so that all data transmitted between the client and the server is encrypted, enhancing security and protecting sensitive information.
+To ensure the security of our web services by converting the communication protocol from HTTP to HTTPS, so that all data transmitted between the client and the server is encrypted, enhancing security and protecting sensitive information.
 
 **Acceptance Criteria:**
 1. All endpoints for the User Management Service (`/users/create`, `/users/update`, `/users/delete`, `/users/get`, `/users/list`) should be accessible via HTTPS.
