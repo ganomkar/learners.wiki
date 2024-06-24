@@ -37,11 +37,11 @@ To migrate our User Management and Product Management microservices from the Mul
    - Implement necessary security measures, including SSL/TLS, authentication, and authorization in Kong.
    - Configure rate limiting and other policies as required for the services.
 
-5. **Update Internal and External Consumers:**
+5. **Update Internal and External Consumers:** (May be this is applicable only for external consumers only)
    - Update all internal and external consumers, including internal UI, to point to the new Kong endpoints.
    - Ensure all consumers are tested and can successfully interact with the services through Kong.
 
-6. **Documentation and Training:**
+6. **Documentation: **
    - Provide detailed documentation on the new setup, including endpoint URLs, access methods, and security configurations.
    - Conduct training sessions for relevant stakeholders on using Kong and accessing the services through the new gateway.
 
