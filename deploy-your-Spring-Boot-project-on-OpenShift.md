@@ -6,7 +6,7 @@ Given your setup with a Spring Boot Docker project using Gradle for builds, Jenk
 2. **OpenShift**: Cluster set up and accessible.
 3. **Docker**: Installed on the Jenkins server (or agents) to build Docker images.
 4. **Git Repository**: Contains the source code of your Spring Boot application.
-5. **Jenkinsfile**: Defined in Groovy with the use of the `roi-jenkins` library.
+5. **Jenkinsfile**: Defined in Groovy with the use of the `xxx` library.
 6. **OpenShift CLI (`oc`)**: Installed on the Jenkins server.
 
 ### Steps
