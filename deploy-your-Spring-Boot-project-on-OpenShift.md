@@ -27,10 +27,10 @@ Ensure you have the necessary plugins installed:
 
 #### 3. Create a Jenkinsfile
 
-This `Jenkinsfile` will define the pipeline stages for your build and deployment process. Here’s an example using Groovy and assuming the `roi-jenkins` library is providing some custom steps.
+This `Jenkinsfile` will define the pipeline stages for your build and deployment process. Here’s an example using Groovy and assuming the `xxx` library is providing some custom steps.
 
 ```groovy
-@Library('roi-jenkins') _
+@Library('xxx') _
 
 pipeline {
     agent any
