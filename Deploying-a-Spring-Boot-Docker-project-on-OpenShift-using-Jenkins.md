@@ -1,11 +1,13 @@
-Deploying a Spring Boot Docker project on OpenShift using Jenkins involves several steps, including setting up Jenkins, creating a Jenkins pipeline, configuring OpenShift, and deploying your Dockerized Spring Boot application. Here's a detailed guide:
+If you're deploying your Spring Boot Docker project as a pod on OpenShift using Jenkins, you'll need to create a Jenkins pipeline that includes steps for building the Docker image, pushing it to a Docker registry, and then deploying it to OpenShift as a pod. Here are the steps in detail:
 
 ### Prerequisites
+
 1. **Jenkins**: Jenkins installed and running.
 2. **OpenShift**: OpenShift cluster set up and accessible.
 3. **Docker**: Docker installed on the Jenkins server (or agents) to build the Docker images.
 4. **Git Repository**: Source code of your Spring Boot application stored in a Git repository.
 5. **Jenkinsfile**: A Jenkinsfile in your repository to define the pipeline.
+6. **OpenShift CLI**: OpenShift CLI (`oc`) installed on the Jenkins server.
 
 ### Steps
 
@@ -19,6 +21,7 @@ Deploying a Spring Boot Docker project on OpenShift using Jenkins involves sever
 
 2. **Configure Jenkins**:
    - Add credentials for your Git repository.
+   - Add Docker registry credentials.
    - Add OpenShift API token as a secret text credential.
 
 #### 2. Create Jenkins Pipeline
@@ -65,9 +68,19 @@ pipeline {
                 script {
                     openshift.withCluster("${OPENSHIFT_SERVER}", "${OPENSHIFT_CREDENTIALS}") {
                         openshift.withProject("${OPENSHIFT_PROJECT}") {
-                            openshift.selector('dc', 'spring-boot-app').rollout().status()
-                            openshift.tag("${DOCKER_REGISTRY}/${DOCKER_IMAGE}:${env.BUILD_ID}", 'spring-boot-app:latest')
-                            openshift.selector('dc', 'spring-boot-app').rollout().latest()
+                            def appName = "spring-boot-app"
+                            def imageStreamName = "spring-boot-app"
+                            def imageStreamTag = "${DOCKER_IMAGE}:${env.BUILD_ID}"
+                            
+                            openshift.tag("${DOCKER_REGISTRY}/${DOCKER_IMAGE}:${env.BUILD_ID}", "${imageStreamName}:latest")
+
+                            def dcExists = openshift.selector("dc", appName).exists()
+                            if (!dcExists) {
+                                openshift.newApp("${DOCKER_REGISTRY}/${DOCKER_IMAGE}:${env.BUILD_ID}", "--name=${appName}")
+                            } else {
+                                openshift.set("image", "dc/${appName}", "${appName}=${DOCKER_REGISTRY}/${DOCKER_IMAGE}:${env.BUILD_ID}")
+                                openshift.selector("dc", appName).rollout().latest()
+                            }
                         }
                     }
                 }
@@ -83,29 +96,8 @@ pipeline {
    - Create a new project in OpenShift to host your application.
    - `oc new-project my-openshift-project`
 
-2. **Create Deployment Configuration**:
-   - Create a deployment configuration (DC) for your Spring Boot application if not already existing.
-
-```yaml
-apiVersion: v1
-kind: DeploymentConfig
-metadata:
-  name: spring-boot-app
-spec:
-  replicas: 1
-  selector:
-    app: spring-boot-app
-  template:
-    metadata:
-      labels:
-        app: spring-boot-app
-    spec:
-      containers:
-      - name: spring-boot-app
-        image: your-docker-registry/spring-boot-app:latest
-        ports:
-        - containerPort: 8080
-```
+2. **Create ImageStream and Deployment Configuration**:
+   - If you do not already have an ImageStream and Deployment Configuration, they will be created by the pipeline script.
 
 #### 4. Run the Jenkins Pipeline
 
@@ -115,8 +107,8 @@ spec:
 
 2. **Build and Deploy**:
    - Run the Jenkins job to start the pipeline.
-   - Jenkins will clone the repository, build the Docker image, push it to the registry, and deploy it to OpenShift.
+   - Jenkins will clone the repository, build the Docker image, push it to the registry, and deploy it to OpenShift as a pod.
 
 ### Summary
 
-These steps will help you set up a Jenkins pipeline to deploy a Spring Boot Docker project on OpenShift. The pipeline will handle cloning the source code, building the Docker image, pushing it to a Docker registry, and deploying it to OpenShift. Ensure you have the necessary permissions and credentials configured correctly for both Jenkins and OpenShift.
+This setup will enable you to automate the deployment of your Spring Boot Docker project as a pod on OpenShift using Jenkins. The Jenkins pipeline will handle cloning the source code, building the Docker image, pushing it to a Docker registry, and deploying it to OpenShift. Ensure you have the necessary permissions and credentials configured correctly for both Jenkins and OpenShift.
