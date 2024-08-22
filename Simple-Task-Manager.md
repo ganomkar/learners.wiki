@@ -39,7 +39,7 @@ Develop a **Simple Task Manager** using Angular. The application should allow us
 
 ### Sample Implementation of the Task Service
 
-Here’s how the in-memory service could be implemented for this reduced scope:
+Here’s how the in-memory service could be implemented for this exercise:
 
 ```typescript
 import { Injectable } from '@angular/core';
