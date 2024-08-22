@@ -137,4 +137,4 @@ export class TaskListComponent implements OnInit {
 ```
 
 ### Summary:
-This reduced scope focuses on core Angular skills—component creation, service injection, and basic data binding—without the overhead of advanced features like editing, filtering, or responsiveness. The candidate should be able to complete this task within 2 hours.
+This exercise focuses on core Angular skills—component creation, service injection, and basic data binding. The candidate should be able to complete this task within 2 hours.
